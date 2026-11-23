@@ -101,6 +101,27 @@
 
 ;; IntelliJ's File Structure. Replaces tab-to-tab-stop on M-i.
 (global-set-key (kbd "M-i") 'consult-imenu)
+
+(defun my-move-to-defun (arg)
+  "Move to the start of the ARGth defun, back if ARG > 0, forward if ARG < 0.
+Stay put if there is no such defun."
+  ;; Some modes (elisp, sh) move to the buffer edge when nothing is found.
+  (let ((start (point)))
+    (unless (beginning-of-defun arg)
+      (goto-char start))))
+
+(defun my-previous-defun ()
+  "Move to the start of the previous defun, like IntelliJ's Previous Method."
+  (interactive)
+  (my-move-to-defun 1))
+
+(defun my-next-defun ()
+  "Move to the start of the next defun, like IntelliJ's Next Method."
+  (interactive)
+  (my-move-to-defun -1))
+
+(global-set-key (kbd "M-<up>") 'my-previous-defun)
+(global-set-key (kbd "M-<down>") 'my-next-defun)
 (global-set-key (kbd "M-/") 'comment-line)
 (global-set-key (kbd "M-o") 'next-multiframe-window)
 
