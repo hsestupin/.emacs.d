@@ -1,0 +1,4 @@
+# The root .gitignore anchors these to the repo root, so they are not ignored here.
+eln-cache/
+.cache/
+transient/
