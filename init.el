@@ -34,6 +34,9 @@
     ;; Nix highlighting via tree-sitter. Needs the nix grammar; see nix-setup.el
     nix-ts-mode
 
+    ;; Kotlin highlighting via tree-sitter. Needs the kotlin grammar; see kotlin-setup.el
+    kotlin-ts-mode
+
     )
   "A list of packages to ensure are installed at launch.")
 
@@ -86,6 +89,9 @@
 
 ;; Nix development, runs nixd through `nix run'
 (load "nix-setup.el")
+
+;; Kotlin, tree-sitter highlighting only
+(load "kotlin-setup.el")
 
 ;; Load some Mac OS specific configurations. Redefine Meta-key, etc
 (if (string-equal system-type "darwin")
